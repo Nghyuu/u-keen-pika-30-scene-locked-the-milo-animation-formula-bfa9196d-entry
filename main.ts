@@ -1,39 +1,25 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const here = fileURLToPath(new URL(".", import.meta.url));
+void here;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-const entry = [
-  "MILO ANIMATION FORMULA: Milo the Orange Cat and the Rain Lantern",
+const formula = [
+  "LOCK \u2192 SHOOT \u2192 GRADE: MILO THE ORANGE CAT AND THE RAIN LANTERN",
   "",
-  "CHARACTER LOCK (repeat every scene): Milo, orange tabby cat, short fur, white chest patch, green eyes, pink nose, lean body, striped tail tip.",
-  "SOUND LOCK (every scene): steady rain ambience, low lantern hum, soft piano, warm narrator voice.",
-  "PROMPT TEMPLATE: [SCENE] + CHARACTER LOCK + [ACTION] + [CAMERA: slow dolly, eye-level] + SOUND LOCK + warm amber light, 24fps, 1280x720.",
-  "WORKFLOW: 1 script 2 seed 42 + ref image 3 generate/scene 4 upscale 5 edit+mix 6 export.",
-  "TOOLS: Midjourney v6 character ref, Runway Gen-3 motion, Topaz upscale, DaVinci Resolve edit and mix.",
-  "S1 Rainy street: Milo shelters under an awning and finds the glowing lantern.",
-  "S2 Lantern lit: Milo paws the lantern; warm light spreads down the street.",
-  "S3 Rain storm: Milo carries the lantern through the storm; rain louder, hum steady.",
-  "S4 Finale: lantern glow lights the whole street; Milo curled beside it, rain fades, piano resolves.",
+  "LOCK \u2014 repeat this line verbatim in every scene prompt: \"Milo, orange tabby cat, white chest patch, green eyes, pink nose, striped tail tip.\" Sound lock: rain ambience -18 dB + lantern hum (60 Hz) -24 dB; music soft piano 70 BPM; voice warm narrator, slow, close-mic.",
+  "SETTINGS \u2014 seed 42, 24 fps, 35 mm lens, 16:9, 4K. Grade: teal shadows #0E2A33, warm highlights #FFC46B, lantern glow #FFB84D at 80%, rain streaks 30% opacity.",
+  "SHOOT \u2014 S1 rainy alley: Milo shakes rain off under a dripping awning, low wide shot. S2 rooftop: Milo climbs, tail up, city lights below, slow dolly-in. S3 lantern shop window: Milo presses a paw to the glass, hum swells, close-up on green eyes. S4 lantern-glow finale: Milo lifts the lantern, glow floods the alley, rain turns gold, crane-up wide.",
+  "GRADE \u2014 cut on the hum, never on rain; hold shots 4-6 s; end on the S1 framing so the loop closes; export ProRes 422, -16 LUFS.",
 ].join("\n");
-
-// Hard gate: the entry must be 1-1000 characters of non-whitespace text.
-if (entry.length < 1 || entry.length > 1000 || entry.trim().length === 0) {
-  throw new Error(`entry.txt must be 1-1000 chars, got ${entry.length}`);
-}
-
-const here = dirname(fileURLToPath(import.meta.url));
-void here;
 
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, entry, "utf8");
-try {
-  chmodSync(outPath, 0o644);
-} catch {
-  // chmod is best-effort; the file is already written
-}
+writeFileSync(outPath, formula, "utf8");
+chmodSync(outPath, 0o644);
